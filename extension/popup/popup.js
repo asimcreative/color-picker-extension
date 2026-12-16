@@ -437,6 +437,21 @@ async function pick() {
   }
 }
 
+/**
+ * Shows a picker button inside the page and closes the popup, for when the
+ * popup covers the color you want or you prefer to pick from the page.
+ */
+async function pickOnPage() {
+  if (state.tabId == null) return;
+  try {
+    await chrome.scripting.executeScript({ target: { tabId: state.tabId }, files: ['content/picker-chip.js'] });
+    setStatus('Use the "Pick a color" button at the top right of the page.', 'ok');
+    if (!params.has('tabId')) window.close();
+  } catch (err) {
+    setStatus(RESTRICTED + ' Use "Pick a color" here instead.', 'error');
+  }
+}
+
 // --------------------------------------------------------------------- boot
 
 async function resolveTab() {
@@ -482,6 +497,7 @@ async function showShortcut() {
 
 async function init() {
   $('#pick').addEventListener('click', pick);
+  $('#pick-page').addEventListener('click', pickOnPage);
   $('#open-options').addEventListener('click', () => chrome.runtime.openOptionsPage());
   $('#clear-history').addEventListener('click', async () => {
     state.history = await PickerHistory.update(PickerHistory.clearUnpinned);
