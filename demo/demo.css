@@ -314,10 +314,13 @@ input[type='color'] {
 .levels li {
   display: flex;
   justify-content: space-between;
+  align-items: center;
   gap: 8px;
 }
 
 .pill {
+  flex: none;
+  white-space: nowrap;
   padding: 0 10px;
   border-radius: 999px;
   font-size: 13px;
