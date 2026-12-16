@@ -380,16 +380,14 @@ function showTab(name) {
     tab.tabIndex = on ? 0 : -1;
     document.getElementById(tab.getAttribute('aria-controls')).hidden = !on;
   }
+  // Scan on the first visit (mouse or keyboard) so the tab is never empty.
+  if (name === 'page' && !state.pageColors.length && !$('#scan').disabled) scanPage();
 }
 
 function initTabs() {
   const list = tabs();
   for (const tab of list) {
-    tab.addEventListener('click', () => {
-      showTab(tab.id.slice(4));
-      // Scan on first visit so the tab is never empty.
-      if (tab.id === 'tab-page' && !state.pageColors.length && !$('#scan').disabled) scanPage();
-    });
+    tab.addEventListener('click', () => showTab(tab.id.slice(4)));
     tab.addEventListener('keydown', (e) => {
       const i = list.indexOf(tab);
       let next = null;
