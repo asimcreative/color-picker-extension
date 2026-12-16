@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Color Picker options</title>
+    <link rel="stylesheet" href="../ui/base.css" />
+    <link rel="stylesheet" href="options.css" />
+  </head>
+  <body>
+    <main class="wrap">
+      <header class="top">
+        <img src="../icons/icon-48.png" width="40" height="40" alt="" />
+        <div>
+          <h1>Color Picker options</h1>
+          <p class="lead">Changes are saved as you make them.</p>
+        </div>
+      </header>
+
+      <form id="form" novalidate>
+        <fieldset>
+          <legend>Copying</legend>
+          <div class="field">
+            <label for="copyFormat">Default copy format</label>
+            <select id="copyFormat" name="copyFormat">
+              <option value="hex">HEX (#e4572e)</option>
+              <option value="rgb">RGB (rgb(228, 87, 46))</option>
+              <option value="hsl">HSL (hsl(13.5, 77.1%, 53.7%))</option>
+              <option value="oklch">OKLCH (oklch(63.7% 0.184 36.48))</option>
+            </select>
+            <p class="help">Used by the Copy buttons, the page picker and copy-after-pick.</p>
+          </div>
+          <label class="check"><input type="checkbox" id="autoCopy" name="autoCopy" /> Copy the color right after picking it</label>
+          <label class="check"><input type="checkbox" id="uppercaseHex" name="uppercaseHex" /> Uppercase HEX (#E4572E)</label>
+          <label class="check"><input type="checkbox" id="modernSyntax" name="modernSyntax" /> Space-separated CSS syntax: <code>rgb(228 87 46 / 50%)</code> instead of <code>rgba(228, 87, 46, 0.5)</code></label>
+          <p class="preview">Preview: <code id="format-preview"></code></p>
+        </fieldset>
+
+        <fieldset>
+          <legend>History and page colors</legend>
+          <div class="field">
+            <label for="historySize">Colors to keep in history</label>
+            <input type="number" id="historySize" name="historySize" min="5" max="200" step="1" />
+            <p class="help">5 to 200. Pinned colors are always kept and do not count.</p>
+          </div>
+          <div class="field">
+            <label for="pageColorCount">Colors to show when scanning a page</label>
+            <input type="number" id="pageColorCount" name="pageColorCount" min="3" max="24" step="1" />
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Palette export</legend>
+          <div class="field">
+            <label for="exportPrefix">Variable prefix</label>
+            <input type="text" id="exportPrefix" name="exportPrefix" spellcheck="false" autocomplete="off" />
+            <p class="help">Variables are named <code id="prefix-preview">--color-1</code>, <code>--color-2</code> and so on.</p>
+          </div>
+          <div class="field">
+            <label for="exportValueFormat">Default value format</label>
+            <select id="exportValueFormat" name="exportValueFormat">
+              <option value="hex">HEX</option>
+              <option value="rgb">RGB</option>
+              <option value="hsl">HSL</option>
+              <option value="oklch">OKLCH</option>
+            </select>
+          </div>
+        </fieldset>
+      </form>
+
+      <section class="card" aria-labelledby="shortcuts-title">
+        <h2 id="shortcuts-title">Keyboard shortcuts</h2>
+        <ul id="shortcuts" class="shortcuts"></ul>
+        <p class="help">Chrome lets you change these on its shortcuts page. A shortcut that clashes with another extension is left unset.</p>
+        <button id="edit-shortcuts" class="btn" type="button">Change shortcuts</button>
+      </section>
+
+      <section class="card" aria-labelledby="data-title">
+        <h2 id="data-title">Your data</h2>
+        <p class="help">Colors and settings are stored only in this browser. Nothing is sent anywhere.</p>
+        <button id="clear-all" class="btn" type="button">Delete all colors, including pinned</button>
+      </section>
+
+      <p id="status" class="status" role="status" aria-live="polite"></p>
+
+      <footer class="foot">
+        <span>Color Picker 1.0 · <a href="https://github.com/asimcreative/color-picker-extension" target="_blank" rel="noopener">Source and help</a></span>
+        <span class="credit">Developed by <a href="https://www.asimsaleem.dev" target="_blank" rel="noopener">Asim Saleem</a></span>
+      </footer>
+    </main>
+
+    <script src="../lib/color.js"></script>
+    <script src="../lib/settings.js"></script>
+    <script src="options.js"></script>
+  </body>
+</html>

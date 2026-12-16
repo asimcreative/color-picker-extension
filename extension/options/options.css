@@ -1,0 +1,124 @@
+body {
+  padding: 24px 16px 40px;
+}
+
+.wrap {
+  max-width: 640px;
+  margin: 0 auto;
+}
+
+.top {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+h1 {
+  margin: 0;
+  font-size: 22px;
+}
+
+h2 {
+  margin: 0 0 8px;
+  font-size: 16px;
+}
+
+.lead {
+  margin: 2px 0 0;
+  color: var(--muted);
+}
+
+fieldset,
+.card {
+  margin: 0 0 16px;
+  padding: 14px 16px 16px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+}
+
+legend {
+  padding: 0 6px;
+  font-weight: 700;
+  font-size: 15px;
+}
+
+.field {
+  display: grid;
+  gap: 4px;
+  margin-bottom: 12px;
+}
+
+.field label {
+  font-weight: 600;
+}
+
+.field input[type='number'] {
+  width: 110px;
+}
+
+.field input[type='text'] {
+  max-width: 260px;
+}
+
+.field select {
+  max-width: 340px;
+}
+
+.check {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 8px 0;
+}
+
+.check input {
+  margin-top: 3px;
+}
+
+.help,
+.preview {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.preview {
+  margin-top: 8px;
+}
+
+.shortcuts {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 8px;
+}
+
+.shortcuts li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.card .btn {
+  margin-top: 10px;
+}
+
+.status {
+  min-height: 20px;
+  color: var(--ok);
+  font-weight: 600;
+}
+
+.foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 13px;
+}
