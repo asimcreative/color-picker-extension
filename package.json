@@ -1,0 +1,43 @@
+{
+  "name": "color-picker-extension",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Chrome extension to pick any color on screen with the EyeDropper API, copy it as HEX, RGB, HSL or OKLCH, check WCAG contrast, export palettes and extract a page's most used colors.",
+  "keywords": [
+    "chrome-extension",
+    "manifest-v3",
+    "color-picker",
+    "eyedropper",
+    "oklch",
+    "wcag-contrast",
+    "color-palette",
+    "web-development"
+  ],
+  "homepage": "https://github.com/asimcreative/color-picker-extension#readme",
+  "bugs": {
+    "url": "https://github.com/asimcreative/color-picker-extension/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/asimcreative/color-picker-extension.git"
+  },
+  "license": "MIT",
+  "author": {
+    "name": "Muhammad Asim Saleem",
+    "url": "https://www.asimsaleem.dev"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test \"test/**/*.test.js\"",
+    "smoke": "node scripts/smoke.js",
+    "zip": "node scripts/zip.js",
+    "icons": "node scripts/build-icons.js"
+  },
+  "devDependencies": {
+    "jsdom": "^31.3.0",
+    "playwright": "^1.66.0",
+    "sharp": "^0.35.6"
+  }
+}
