@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Color Picker</title>
+    <link rel="stylesheet" href="../ui/base.css" />
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header class="top">
+      <img class="logo" src="../icons/icon-32.png" width="24" height="24" alt="" />
+      <h1>Color Picker</h1>
+      <button id="open-options" class="icon-btn" type="button" title="Options" aria-label="Options">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4 7h10M18 7h2M4 17h4M12 17h8" />
+          <circle cx="16" cy="7" r="2" />
+          <circle cx="10" cy="17" r="2" />
+        </svg>
+      </button>
+    </header>
+
+    <section class="pick" aria-label="Pick a color">
+      <button id="pick" class="btn btn-primary pick-main" type="button" autofocus>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="m14 6 4 4M12.5 7.5l-8 8V19h3.5l8-8M15 4.5a2.1 2.1 0 0 1 3 0l1.5 1.5a2.1 2.1 0 0 1 0 3L17 11.5 12.5 7z" />
+        </svg>
+        Pick a color
+      </button>
+      <button id="pick-page" class="btn" type="button" title="Shows a picker button on the page, handy when the popup is in the way">On page</button>
+    </section>
+
+    <section id="current" class="current" aria-label="Selected color" hidden>
+      <span class="swatch swatch-big"><span id="current-swatch"></span></span>
+      <ul id="formats" class="formats"></ul>
+    </section>
+
+    <p id="status" class="status" role="status" aria-live="polite"></p>
+
+    <div class="tabs" role="tablist" aria-label="Views">
+      <button class="tab" role="tab" id="tab-history" aria-controls="panel-history" aria-selected="true" type="button">History <span id="history-count" class="count"></span></button>
+    </div>
+
+    <section id="panel-history" class="panel" role="tabpanel" aria-labelledby="tab-history">
+      <div class="panel-bar">
+        <p class="hint">Click a swatch to see every format.</p>
+        <button id="clear-history" class="btn btn-small" type="button">Clear</button>
+      </div>
+      <ul id="history" class="history"></ul>
+      <p id="history-empty" class="empty">No colors yet. Click <strong>Pick a color</strong>, then click anywhere on your screen.</p>
+    </section>
+
+    <footer class="foot">
+      <span id="shortcut-hint" class="credit"></span>
+      <span class="credit">Developed by <a href="https://www.asimsaleem.dev" target="_blank" rel="noopener">Asim Saleem</a></span>
+    </footer>
+
+    <script src="../lib/color.js"></script>
+    <script src="../lib/settings.js"></script>
+    <script src="../lib/history.js"></script>
+    <script src="popup.js"></script>
+  </body>
+</html>
