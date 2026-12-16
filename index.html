@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Color Picker Chrome Extension: EyeDropper, OKLCH, WCAG Contrast and Palette Export</title>
+    <meta name="description" content="Free, open source color picker extension for Chrome and Edge. Pick any color on screen with the EyeDropper, copy HEX, RGB, HSL or OKLCH, check WCAG contrast and export palettes." />
+    <link rel="canonical" href="https://asimcreative.github.io/color-picker-extension/" />
+    <meta name="theme-color" content="#fbfaf7" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#121417" media="(prefers-color-scheme: dark)" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Color Picker extension: EyeDropper, OKLCH, WCAG contrast, palettes" />
+    <meta property="og:description" content="Pick any color on screen, copy it as HEX, RGB, HSL or OKLCH, check WCAG contrast and export palettes. Free and open source, works offline." />
+    <meta property="og:url" content="https://asimcreative.github.io/color-picker-extension/" />
+    <meta property="og:image" content="https://asimcreative.github.io/color-picker-extension/assets/og.png" />
+    <meta property="og:image:alt" content="Color Picker extension icon with an eyedropper and color dots" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/png" href="extension/icons/icon-32.png" />
+    <link rel="stylesheet" href="demo/demo.css" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="site-head">
+      <div class="container head-row">
+        <a class="brand" href="./">
+          <img src="extension/icons/icon-48.png" width="32" height="32" alt="" />
+          <span>Color Picker</span>
+        </a>
+        <nav aria-label="Main">
+          <a href="#tools">Tools</a>
+          <a href="#install">Install</a>
+          <a href="https://github.com/asimcreative/color-picker-extension">GitHub</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="hero container">
+        <h1>Color picker extension for Chrome with EyeDropper, OKLCH and WCAG contrast</h1>
+        <p class="lead">
+          Pick any color on your screen, copy it as <strong>HEX, RGB, HSL or OKLCH</strong>, check text contrast against
+          <strong>WCAG AA and AAA</strong>, pull the most used colors from any website and export your palette as CSS
+          variables, SCSS, JSON or Tailwind. Free, open source, no account and nothing sent anywhere.
+        </p>
+        <p class="cta">
+          <a class="button primary" href="https://github.com/asimcreative/color-picker-extension#install">Install from GitHub</a>
+          <a class="button" href="#tools">Try the converter</a>
+        </p>
+      </section>
+
+      <section class="container" aria-labelledby="palette-title">
+        <h2 id="palette-title">Practice palette</h2>
+        <p>With the extension installed, press <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>C</kbd>, click <strong>Pick a color</strong> and click one of these swatches. Then open <strong>Page colors</strong> to see them listed.</p>
+        <ul class="palette" id="palette">
+          <li style="--swatch: #e4572e"><span class="chip" aria-hidden="true"></span><span class="name">Flame</span><code>#e4572e</code></li>
+          <li style="--swatch: #17bebb"><span class="chip" aria-hidden="true"></span><span class="name">Teal</span><code>#17bebb</code></li>
+          <li style="--swatch: #ffc914"><span class="chip" aria-hidden="true"></span><span class="name">Saffron</span><code>#ffc914</code></li>
+          <li style="--swatch: #3d2c8d"><span class="chip" aria-hidden="true"></span><span class="name">Indigo</span><code>#3d2c8d</code></li>
+          <li style="--swatch: #76b041"><span class="chip" aria-hidden="true"></span><span class="name">Leaf</span><code>#76b041</code></li>
+        </ul>
+      </section>
+
+      <section id="tools" class="container tools" aria-label="Try it in the browser">
+        <div class="card">
+          <h2>Color converter</h2>
+          <p class="muted">Type any CSS color: <code>#e4572e</code>, <code>rgb(228 87 46)</code>, <code>hsl(14 77% 54%)</code> or <code>oklch(63.7% 0.184 36.48)</code>.</p>
+          <div class="convert-input">
+            <label for="convert-text">Color</label>
+            <div class="input-row">
+              <input id="convert-picker" type="color" value="#e4572e" aria-label="Choose a color" />
+              <input id="convert-text" type="text" value="#e4572e" spellcheck="false" autocomplete="off" />
+            </div>
+          </div>
+          <ul id="convert-out" class="outputs" aria-live="polite"></ul>
+        </div>
+
+        <div class="card">
+          <h2>WCAG contrast checker</h2>
+          <div class="pair">
+            <div>
+              <label for="fg">Text</label>
+              <div class="input-row">
+                <input id="fg-picker" type="color" value="#3d2c8d" aria-label="Choose text color" />
+                <input id="fg" type="text" value="#3d2c8d" spellcheck="false" autocomplete="off" />
+              </div>
+            </div>
+            <div>
+              <label for="bg">Background</label>
+              <div class="input-row">
+                <input id="bg-picker" type="color" value="#ffffff" aria-label="Choose background color" />
+                <input id="bg" type="text" value="#ffffff" spellcheck="false" autocomplete="off" />
+              </div>
+            </div>
+          </div>
+          <div id="contrast-sample" class="sample">
+            <p class="sample-normal">Normal text at 16px</p>
+            <p class="sample-large">Large text at 24px</p>
+          </div>
+          <p class="ratio">Contrast ratio <strong id="ratio">-</strong></p>
+          <ul id="levels" class="levels" aria-live="polite"></ul>
+        </div>
+      </section>
+
+      <section class="container" aria-labelledby="features-title">
+        <h2 id="features-title">What the extension does</h2>
+        <ul class="features">
+          <li><strong>EyeDropper picking.</strong> Pick from anywhere on screen, including images, videos and other windows. A keyboard shortcut adds a picker button to the page when the popup is in the way.</li>
+          <li><strong>Four formats.</strong> HEX, RGB, HSL and OKLCH, with uppercase HEX and modern space-separated syntax as options. Click a value to copy it.</li>
+          <li><strong>History.</strong> Up to 200 recent colors, newest first, with pins that survive Clear.</li>
+          <li><strong>Contrast check.</strong> WCAG 2.x ratio with AA and AAA results for normal and large text and for UI components.</li>
+          <li><strong>Page colors.</strong> The most used colors of the current page, weighted by how much of the page they paint.</li>
+          <li><strong>Palette export.</strong> CSS custom properties, SCSS variables, JSON or a Tailwind v4 <code>@theme</code> block.</li>
+        </ul>
+      </section>
+
+      <section id="install" class="container" aria-labelledby="install-title">
+        <h2 id="install-title">Install</h2>
+        <ol class="steps">
+          <li>Download or clone <a href="https://github.com/asimcreative/color-picker-extension">the repository</a>.</li>
+          <li>Open <code>chrome://extensions</code> (or <code>edge://extensions</code>) and turn on <strong>Developer mode</strong>.</li>
+          <li>Click <strong>Load unpacked</strong> and choose the <code>extension</code> folder.</li>
+          <li>Pin <strong>Color Picker</strong> from the puzzle-piece menu.</li>
+        </ol>
+        <p class="muted">Permissions: <code>activeTab</code>, <code>scripting</code> and <code>storage</code> only. No access to all websites, no analytics, no network requests.</p>
+      </section>
+    </main>
+
+    <footer class="site-foot">
+      <div class="container foot-row">
+        <span>Built by <a href="https://www.asimsaleem.dev">Asim Saleem</a></span>
+        <span><a href="https://github.com/asimcreative/color-picker-extension">Source on GitHub</a> · MIT License</span>
+      </div>
+    </footer>
+
+    <script src="extension/lib/color.js"></script>
+    <script src="demo/demo.js"></script>
+  </body>
+</html>

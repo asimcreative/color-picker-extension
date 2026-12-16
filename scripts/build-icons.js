@@ -1,6 +1,7 @@
 'use strict';
 
-// Renders the toolbar and store icons from assets/icon.svg.
+// Renders the toolbar and store icons from assets/icon.svg, and the social
+// preview image for the demo page from assets/og.svg.
 // Usage: npm run icons
 
 const fs = require('node:fs');
@@ -23,6 +24,12 @@ async function main() {
       .toFile(file);
     console.log(`wrote ${path.relative(root, file)}`);
   }
+  const og = path.join(root, 'assets', 'og.png');
+  await sharp(fs.readFileSync(path.join(root, 'assets', 'og.svg')))
+    .resize(1200, 630)
+    .png({ compressionLevel: 9, palette: true })
+    .toFile(og);
+  console.log(`wrote ${path.relative(root, og)}`);
 }
 
 main().catch((err) => {

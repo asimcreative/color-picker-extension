@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <rect width="1200" height="630" fill="#121417"/>
+  <rect x="0" y="560" width="240" height="70" fill="#e4572e"/>
+  <rect x="240" y="560" width="240" height="70" fill="#17bebb"/>
+  <rect x="480" y="560" width="240" height="70" fill="#ffc914"/>
+  <rect x="720" y="560" width="240" height="70" fill="#3d2c8d"/>
+  <rect x="960" y="560" width="240" height="70" fill="#76b041"/>
+  <g transform="translate(80 110) scale(2.4)">
+    <rect x="4" y="4" width="120" height="120" rx="28" fill="#1f2937"/>
+    <circle cx="38" cy="38" r="16" fill="#e4572e"/>
+    <circle cx="38" cy="90" r="16" fill="#17bebb"/>
+    <circle cx="90" cy="90" r="16" fill="#ffc914"/>
+    <g transform="rotate(45 84 44)">
+      <rect x="76" y="6" width="16" height="22" rx="6" fill="#f9fafb"/>
+      <rect x="70" y="26" width="28" height="8" rx="4" fill="#f9fafb"/>
+      <path d="M78 34h12v34l-6 12-6-12z" fill="#f9fafb"/>
+      <path d="M80 50h8v18l-4 8-4-8z" fill="#76b041"/>
+    </g>
+  </g>
+  <g font-family="Segoe UI, Helvetica, Arial, sans-serif" fill="#eceef2">
+    <text x="460" y="220" font-size="68" font-weight="700">Color Picker</text>
+    <text x="460" y="290" font-size="34" fill="#c5cad3">EyeDropper for Chrome and Edge</text>
+    <text x="460" y="360" font-size="30" fill="#fb923c">HEX · RGB · HSL · OKLCH</text>
+    <text x="460" y="410" font-size="30" fill="#c5cad3">WCAG contrast · palette export</text>
+    <text x="460" y="460" font-size="30" fill="#c5cad3">Free and open source</text>
+  </g>
+</svg>
