@@ -1,6 +1,6 @@
 'use strict';
 
-/* global ColorKit, PickerSettings, PickerHistory */
+/* global ColorKit, PickerSettings, PickerHistory, PaletteExport, PageColors */
 
 const $ = (sel) => document.querySelector(sel);
 
@@ -11,7 +11,8 @@ const state = {
   history: [],
   selected: null,
   fg: null,
-  bg: null
+  bg: null,
+  pageColors: []
 };
 
 // The smoke test (and "open in a tab") passes ?tabId=N; the real popup asks for the active tab.
@@ -251,6 +252,121 @@ function initContrast() {
   renderContrast();
 }
 
+// -------------------------------------------------------------- page colors
+
+const RESTRICTED = 'Chrome does not let extensions read this page (browser pages, the Web Store and the PDF viewer are off limits).';
+
+function useLabel(use) {
+  return { background: 'background', text: 'text', border: 'border', svg: 'SVG' }[use] || use;
+}
+
+function renderPageColors() {
+  const list = $('#page-colors');
+  list.replaceChildren(
+    ...state.pageColors.map((c) => {
+      const hex = formatAs(c.hex, 'hex');
+      const pct = c.share * 100;
+      const share = pct >= 10 ? Math.round(pct) + '%' : pct >= 0.1 ? pct.toFixed(1) + '%' : '<0.1%';
+      return el('li', { class: 'page-color', 'data-hex': c.hex }, [
+        el('button', { class: 'copy-page-color', type: 'button', title: 'Copy', 'aria-label': `Copy ${hex}`, onclick: () => copy(formatAs(c.hex)) }, [
+          swatch(c.hex),
+          el('span', { class: 'info' }, [el('span', { class: 'hex', text: hex }), el('span', { class: 'share', text: `${share} · ${useLabel(c.use)}` })])
+        ]),
+        el('button', {
+          class: 'mini',
+          type: 'button',
+          text: '+',
+          title: 'Add to history',
+          'aria-label': `Add ${hex} to history`,
+          onclick: () => addToHistory([c.hex])
+        })
+      ]);
+    })
+  );
+  $('#add-all').hidden = state.pageColors.length === 0;
+}
+
+async function addToHistory(colors) {
+  const max = state.settings.historySize;
+  state.history = await PickerHistory.update((list) => PickerHistory.addMany(list, colors, { max, source: state.tabHost }));
+  renderHistory();
+  setStatus(colors.length === 1 ? `Added ${formatAs(colors[0], 'hex')} to history` : `Added ${colors.length} colors to history`, 'ok');
+}
+
+async function scanPage() {
+  const button = $('#scan');
+  const note = $('#page-note');
+  if (state.tabId == null) {
+    note.textContent = 'No tab to scan.';
+    return;
+  }
+  button.disabled = true;
+  note.textContent = 'Scanning…';
+  try {
+    const [injection] = await chrome.scripting.executeScript({
+      target: { tabId: state.tabId },
+      func: PageColors.cpExtractPageColors,
+      args: [{ limit: state.settings.pageColorCount }]
+    });
+    const result = injection && injection.result;
+    if (!result) throw new Error('No result');
+    state.pageColors = result.colors;
+    renderPageColors();
+    note.textContent = `${result.colors.length} of ${result.distinct} colors from ${result.scanned} elements${result.truncated ? ' (large page, first part only)' : ''}.`;
+  } catch (err) {
+    state.pageColors = [];
+    renderPageColors();
+    note.textContent = /cannot (access|be scripted)|Cannot access|chrome:\/\/|extensions gallery|No tab/i.test(String(err && err.message))
+      ? RESTRICTED
+      : 'Could not scan this page: ' + (err && err.message ? err.message : String(err));
+  } finally {
+    button.disabled = false;
+  }
+}
+
+// ------------------------------------------------------------------- export
+
+function exportColors() {
+  const pinnedOnly = $('#export-pinned').checked;
+  return state.history.filter((i) => !pinnedOnly || i.pinned).map((i) => i.hex);
+}
+
+function exportText() {
+  return PaletteExport.exportPalette(exportColors(), $('#export-format').value, {
+    prefix: state.settings.exportPrefix,
+    valueFormat: $('#export-values').value,
+    ...fmtOpts()
+  });
+}
+
+function renderExport() {
+  const colors = exportColors();
+  $('#export-output').value = exportText();
+  $('#export-count').textContent = colors.length === 1 ? '1 color' : `${colors.length} colors`;
+  $('#export-copy').disabled = colors.length === 0;
+  $('#export-download').disabled = colors.length === 0;
+}
+
+function download() {
+  const { filename, mime } = PaletteExport.fileInfo($('#export-format').value);
+  const url = URL.createObjectURL(new Blob([exportText()], { type: mime }));
+  const link = el('a', { href: url, download: filename });
+  document.body.append(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  setStatus(`Saved ${filename}`, 'ok');
+}
+
+function initExport() {
+  $('#export-format').replaceChildren(...PaletteExport.EXPORT_FORMATS.map((f) => el('option', { value: f.id, text: f.label })));
+  $('#export-values').value = state.settings.exportValueFormat;
+  for (const id of ['#export-format', '#export-values', '#export-pinned']) $(id).addEventListener('change', renderExport);
+  $('#export-copy').addEventListener('click', () => copyText(exportText()).then(() => setStatus('Palette copied', 'ok'), () => setStatus('Could not copy to the clipboard.', 'error')));
+  $('#export-download').addEventListener('click', download);
+  renderExport();
+}
+
 // --------------------------------------------------------------------- tabs
 
 function tabs() {
@@ -269,7 +385,11 @@ function showTab(name) {
 function initTabs() {
   const list = tabs();
   for (const tab of list) {
-    tab.addEventListener('click', () => showTab(tab.id.slice(4)));
+    tab.addEventListener('click', () => {
+      showTab(tab.id.slice(4));
+      // Scan on first visit so the tab is never empty.
+      if (tab.id === 'tab-page' && !state.pageColors.length && !$('#scan').disabled) scanPage();
+    });
     tab.addEventListener('keydown', (e) => {
       const i = list.indexOf(tab);
       let next = null;
@@ -347,6 +467,7 @@ async function refresh() {
   if (state.selected && !state.history.some((i) => i.hex === state.selected)) state.selected = null;
   renderCurrent();
   renderHistory();
+  if ($('#export-format').options.length) renderExport();
 }
 
 async function showShortcut() {
@@ -374,6 +495,9 @@ async function init() {
   await refresh();
   if (!state.selected && state.history.length) select(state.history[0].hex);
   initContrast();
+  initExport();
+  $('#scan').addEventListener('click', scanPage);
+  $('#add-all').addEventListener('click', () => addToHistory(state.pageColors.map((c) => c.hex)));
   showShortcut();
   $('#pick').focus();
   document.body.dataset.ready = 'true';

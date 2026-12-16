@@ -40,6 +40,8 @@
     <div class="tabs" role="tablist" aria-label="Views">
       <button class="tab" role="tab" id="tab-history" aria-controls="panel-history" aria-selected="true" type="button">History <span id="history-count" class="count"></span></button>
       <button class="tab" role="tab" id="tab-contrast" aria-controls="panel-contrast" aria-selected="false" tabindex="-1" type="button">Contrast</button>
+      <button class="tab" role="tab" id="tab-page" aria-controls="panel-page" aria-selected="false" tabindex="-1" type="button">Page colors</button>
+      <button class="tab" role="tab" id="tab-export" aria-controls="panel-export" aria-selected="false" tabindex="-1" type="button">Export</button>
     </div>
 
     <section id="panel-history" class="panel" role="tabpanel" aria-labelledby="tab-history">
@@ -81,6 +83,44 @@
       <ul id="levels" class="levels"></ul>
     </section>
 
+    <section id="panel-page" class="panel" role="tabpanel" aria-labelledby="tab-page" hidden>
+      <div class="panel-bar">
+        <p id="page-note" class="hint">The most used colors on this page, by painted area.</p>
+        <button id="scan" class="btn btn-small" type="button">Scan page</button>
+      </div>
+      <ul id="page-colors" class="page-colors"></ul>
+      <button id="add-all" class="btn btn-small" type="button" hidden>Add all to history</button>
+    </section>
+
+    <section id="panel-export" class="panel" role="tabpanel" aria-labelledby="tab-export" hidden>
+      <div class="export-controls">
+        <label>
+          <span>Format</span>
+          <select id="export-format"></select>
+        </label>
+        <label>
+          <span>Values</span>
+          <select id="export-values">
+            <option value="hex">HEX</option>
+            <option value="rgb">RGB</option>
+            <option value="hsl">HSL</option>
+            <option value="oklch">OKLCH</option>
+          </select>
+        </label>
+        <label class="check">
+          <input id="export-pinned" type="checkbox" />
+          <span>Pinned only</span>
+        </label>
+      </div>
+      <label for="export-output" class="sr-only">Exported palette</label>
+      <textarea id="export-output" class="export-output" rows="7" readonly></textarea>
+      <div class="export-actions">
+        <span id="export-count" class="hint"></span>
+        <button id="export-copy" class="btn btn-small" type="button">Copy</button>
+        <button id="export-download" class="btn btn-small" type="button">Download</button>
+      </div>
+    </section>
+
     <footer class="foot">
       <span id="shortcut-hint" class="credit"></span>
       <span class="credit">Developed by <a href="https://www.asimsaleem.dev" target="_blank" rel="noopener">Asim Saleem</a></span>
@@ -89,6 +129,8 @@
     <script src="../lib/color.js"></script>
     <script src="../lib/settings.js"></script>
     <script src="../lib/history.js"></script>
+    <script src="../lib/palette.js"></script>
+    <script src="../lib/extract.js"></script>
     <script src="popup.js"></script>
   </body>
 </html>
