@@ -9,7 +9,9 @@ const state = {
   tabHost: '',
   settings: PickerSettings.normalize(),
   history: [],
-  selected: null
+  selected: null,
+  fg: null,
+  bg: null
 };
 
 // The smoke test (and "open in a tab") passes ?tabId=N; the real popup asks for the active tab.
@@ -164,9 +166,124 @@ function renderHistory() {
   );
 }
 
-/** Extra per-row buttons added by later features. */
-function rowExtras() {
-  return [];
+/** "Fg" and "Bg" send a history color to the contrast checker. */
+function rowExtras(item, hex) {
+  return [
+    el('button', {
+      class: 'mini',
+      type: 'button',
+      text: 'Fg',
+      'data-action': 'fg',
+      title: 'Use as text color in the contrast check',
+      'aria-label': `Use ${hex} as text color`,
+      onclick: () => setContrastColor('fg', item.hex, true)
+    }),
+    el('button', {
+      class: 'mini',
+      type: 'button',
+      text: 'Bg',
+      'data-action': 'bg',
+      title: 'Use as background in the contrast check',
+      'aria-label': `Use ${hex} as background color`,
+      onclick: () => setContrastColor('bg', item.hex, true)
+    })
+  ];
+}
+
+// ----------------------------------------------------------------- contrast
+
+function setContrastColor(which, value, show) {
+  state[which] = value;
+  const text = $(`#${which}-text`);
+  if (document.activeElement !== text) text.value = formatAs(value, 'hex');
+  renderContrast();
+  if (show) showTab('contrast');
+}
+
+function renderContrast() {
+  const fg = ColorKit.parse(state.fg);
+  const bg = ColorKit.parse(state.bg);
+  $('#fg-text').setAttribute('aria-invalid', fg ? 'false' : 'true');
+  $('#bg-text').setAttribute('aria-invalid', bg ? 'false' : 'true');
+  if (fg) $('#fg-picker').value = ColorKit.toHex({ ...fg, a: 1 });
+  if (bg) $('#bg-picker').value = ColorKit.toHex({ ...bg, a: 1 });
+  const result = fg && bg ? ColorKit.checkContrast(fg, bg) : null;
+  const sample = $('#sample');
+  if (!result) {
+    $('#ratio').textContent = '-';
+    $('#levels').replaceChildren();
+    return;
+  }
+  sample.style.color = ColorKit.toRgbString(fg);
+  sample.style.background = ColorKit.toRgbString(bg);
+  $('#ratio').textContent = `${result.display}:1`;
+  $('#levels').replaceChildren(
+    ...result.levels.map((lv) =>
+      el('li', { 'data-level': lv.id }, [
+        el('span', {}, [document.createTextNode(lv.label), el('span', { class: 'min', text: `${lv.min}:1` })]),
+        el('span', { class: 'pill ' + (lv.pass ? 'pass' : 'fail'), text: lv.pass ? 'Pass' : 'Fail' })
+      ])
+    )
+  );
+}
+
+function initContrast() {
+  const [first, second] = state.history;
+  state.fg = state.fg || (first ? first.hex : '#1f2937');
+  state.bg = state.bg || (second ? second.hex : '#ffffff');
+  for (const which of ['fg', 'bg']) {
+    const text = $(`#${which}-text`);
+    text.value = formatAs(state[which], 'hex');
+    text.addEventListener('input', () => {
+      state[which] = text.value;
+      renderContrast();
+    });
+    text.addEventListener('blur', () => {
+      if (ColorKit.parse(state[which])) text.value = formatAs(state[which], 'hex');
+    });
+    $(`#${which}-picker`).addEventListener('input', (e) => setContrastColor(which, e.target.value));
+  }
+  $('#swap').addEventListener('click', () => {
+    const { fg, bg } = state;
+    setContrastColor('fg', bg);
+    setContrastColor('bg', fg);
+  });
+  renderContrast();
+}
+
+// --------------------------------------------------------------------- tabs
+
+function tabs() {
+  return [...document.querySelectorAll('[role="tab"]')];
+}
+
+function showTab(name) {
+  for (const tab of tabs()) {
+    const on = tab.id === `tab-${name}`;
+    tab.setAttribute('aria-selected', on ? 'true' : 'false');
+    tab.tabIndex = on ? 0 : -1;
+    document.getElementById(tab.getAttribute('aria-controls')).hidden = !on;
+  }
+}
+
+function initTabs() {
+  const list = tabs();
+  for (const tab of list) {
+    tab.addEventListener('click', () => showTab(tab.id.slice(4)));
+    tab.addEventListener('keydown', (e) => {
+      const i = list.indexOf(tab);
+      let next = null;
+      if (e.key === 'ArrowRight') next = list[(i + 1) % list.length];
+      else if (e.key === 'ArrowLeft') next = list[(i - 1 + list.length) % list.length];
+      else if (e.key === 'Home') next = list[0];
+      else if (e.key === 'End') next = list[list.length - 1];
+      if (next) {
+        e.preventDefault();
+        showTab(next.id.slice(4));
+        next.focus();
+      }
+    });
+  }
 }
 
 // --------------------------------------------------------------------- pick
@@ -252,9 +369,11 @@ async function init() {
   chrome.storage.onChanged.addListener((changes, area) => {
     if (area === 'local' && (changes.history || changes.settings)) refresh();
   });
+  initTabs();
   await resolveTab();
   await refresh();
   if (!state.selected && state.history.length) select(state.history[0].hex);
+  initContrast();
   showShortcut();
   $('#pick').focus();
   document.body.dataset.ready = 'true';

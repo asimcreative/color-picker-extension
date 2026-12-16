@@ -284,3 +284,104 @@ html:has(body.in-tab) {
   padding-top: 8px;
   border-top: 1px solid var(--border);
 }
+
+.pair {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: end;
+  gap: 6px;
+}
+
+.pair-row {
+  display: grid;
+  grid-template-columns: 34px 1fr;
+  gap: 4px 6px;
+  align-items: center;
+}
+
+.pair-row label {
+  grid-column: 1 / -1;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.pair-row input[type='text'] {
+  min-width: 0;
+  width: 100%;
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 12.5px;
+}
+
+.pair-row input[type='text'][aria-invalid='true'] {
+  border-color: var(--bad);
+}
+
+input[type='color'] {
+  width: 34px;
+  height: 32px;
+  padding: 2px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg);
+  cursor: pointer;
+}
+
+.pair .hint,
+#panel-contrast > .hint {
+  margin: 8px 0;
+}
+
+.sample {
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.sample p {
+  margin: 0;
+}
+
+.sample-normal {
+  font-size: 16px;
+}
+
+.sample-large {
+  font-size: 24px;
+  font-weight: 400;
+  margin-top: 2px !important;
+}
+
+.ratio-line {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin: 10px 2px 6px;
+}
+
+.ratio {
+  font-size: 22px;
+}
+
+.levels {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 4px;
+}
+
+.levels li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 3px 4px;
+  font-size: 13px;
+}
+
+.levels .min {
+  color: var(--muted);
+  font-size: 12px;
+  margin-left: 4px;
+}

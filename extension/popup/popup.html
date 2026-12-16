@@ -39,6 +39,7 @@
 
     <div class="tabs" role="tablist" aria-label="Views">
       <button class="tab" role="tab" id="tab-history" aria-controls="panel-history" aria-selected="true" type="button">History <span id="history-count" class="count"></span></button>
+      <button class="tab" role="tab" id="tab-contrast" aria-controls="panel-contrast" aria-selected="false" tabindex="-1" type="button">Contrast</button>
     </div>
 
     <section id="panel-history" class="panel" role="tabpanel" aria-labelledby="tab-history">
@@ -48,6 +49,36 @@
       </div>
       <ul id="history" class="history"></ul>
       <p id="history-empty" class="empty">No colors yet. Click <strong>Pick a color</strong>, then click anywhere on your screen.</p>
+    </section>
+
+    <section id="panel-contrast" class="panel" role="tabpanel" aria-labelledby="tab-contrast" hidden>
+      <div class="pair">
+        <div class="pair-row">
+          <label for="fg-text">Text</label>
+          <input id="fg-picker" type="color" aria-label="Choose text color" />
+          <input id="fg-text" type="text" spellcheck="false" autocomplete="off" />
+        </div>
+        <button id="swap" class="icon-btn" type="button" title="Swap text and background" aria-label="Swap text and background">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M7 4v16M3 8l4-4 4 4M17 20V4M13 16l4 4 4-4" />
+          </svg>
+        </button>
+        <div class="pair-row">
+          <label for="bg-text">Background</label>
+          <input id="bg-picker" type="color" aria-label="Choose background color" />
+          <input id="bg-text" type="text" spellcheck="false" autocomplete="off" />
+        </div>
+      </div>
+      <p class="hint">Use the <strong>Fg</strong> and <strong>Bg</strong> buttons in History, or type any CSS color.</p>
+      <div id="sample" class="sample">
+        <p class="sample-normal">Normal text, 16px. The quick brown fox.</p>
+        <p class="sample-large">Large text, 24px</p>
+      </div>
+      <div class="ratio-line">
+        <span>Contrast ratio</span>
+        <strong id="ratio" class="ratio">-</strong>
+      </div>
+      <ul id="levels" class="levels"></ul>
     </section>
 
     <footer class="foot">
