@@ -8,13 +8,13 @@ First public release.
 
 ### Added
 
-- Pick any color on screen with the browser's EyeDropper API, from the popup or from an in-page picker button (`Alt+Shift+X`).
+- Pick any color on screen with the browser's EyeDropper API, from the popup or from an in-page picker button (`Alt+Shift+G`).
 - Copy a color as HEX, RGB, HSL or OKLCH. OKLCH uses the CSS Color 4 OKLab math. Optional uppercase HEX and space-separated CSS syntax.
 - Color history with copy, pin, remove and clear (pinned colors are kept). Picking a color that is already saved moves it to the top.
 - WCAG 2.x contrast checker: ratio, AA and AAA results for normal and large text, non-text contrast, live sample, swap, and support for translucent colors.
 - Page colors: scans the current tab and lists its most used colors by painted area, merging near-identical shades, with copy and add-to-history.
 - Palette export of the history (or only pinned colors) as CSS custom properties, SCSS variables, JSON or a Tailwind CSS v4 `@theme` block, to the clipboard or a file.
 - Options page for the default copy format, copy-after-pick, history size, page color count, export prefix and value format.
-- Keyboard shortcuts: `Alt+Shift+C` opens the popup with the Pick button focused, `Alt+Shift+X` picks on the page.
+- Keyboard shortcuts: `Alt+Shift+E` opens the popup with the Pick button focused, `Alt+Shift+G` picks on the page.
 - Light and dark themes that follow the system setting.
 - Live demo page with a color converter and contrast checker.
