@@ -1,10 +1,16 @@
 # Color Picker Chrome Extension: EyeDropper, HEX, RGB, HSL, OKLCH and WCAG Contrast
 
-Pick any color on your screen with the EyeDropper, copy it as HEX, RGB, HSL or OKLCH, check WCAG contrast between two colors, pull the most used colors from any website and export your palette as CSS variables, SCSS, JSON or Tailwind. A free, open source color picker for Chrome, Edge and Brave that works offline and sends nothing anywhere.
+Color Picker is a free, open-source Chrome extension for designers and front-end developers that picks any color on your screen with the EyeDropper, copies it as HEX, RGB, HSL or OKLCH, checks WCAG contrast, pulls the most used colors from any website and exports your palette as CSS variables, SCSS, JSON or Tailwind. Built by [Muhammad Asim Saleem](https://www.asimsaleem.dev). It works in Chrome, Edge and Brave, offline, and sends nothing anywhere.
 
 [![CI](https://github.com/asimcreative/color-picker-extension/actions/workflows/ci.yml/badge.svg)](https://github.com/asimcreative/color-picker-extension/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE) [![Manifest V3](https://img.shields.io/badge/manifest-v3-00a67d.svg)](extension/manifest.json) [![Permissions: activeTab, scripting, storage](https://img.shields.io/badge/permissions-activeTab%20%C2%B7%20scripting%20%C2%B7%20storage-e4572e.svg)](#permissions) [![Live demo](https://img.shields.io/badge/demo-live-17bebb.svg)](https://asimcreative.github.io/color-picker-extension/)
 
 **Live demo:** [asimcreative.github.io/color-picker-extension](https://asimcreative.github.io/color-picker-extension/) has a practice palette to pick from, plus a working color converter and contrast checker built on the same code as the extension.
+
+**Install:** `git clone https://github.com/asimcreative/color-picker-extension.git`, then load the `extension` folder unpacked ([steps below](#install)). It is not on the Chrome Web Store yet.
+
+| History | Contrast checker |
+| --- | --- |
+| ![Color Picker popup with a picked color shown as HEX, RGB, HSL and OKLCH and two colors in the history](docs/popup-history.png) | ![Color Picker contrast tab checking indigo text on white at 10.80:1 with AA and AAA passes](docs/popup-contrast.png) |
 
 ## Contents
 
@@ -198,17 +204,45 @@ Details are in [PRIVACY.md](PRIVACY.md).
 
 ## FAQ
 
-**Why does the shortcut not start the eyedropper straight away?** Browsers only open the EyeDropper after a real click or key press in the page or popup. `Alt+Shift+E` opens the popup with the Pick button focused, so one **Enter** starts it. `Alt+Shift+G` shows a picker button on the page for the same reason.
+### Is the Color Picker extension free?
 
-**Can I pick colors outside the browser?** Yes. The EyeDropper magnifier works across the whole screen, including other apps, on Windows, macOS and Linux.
+Yes. It is free and open source under the MIT license, with no account, no ads and no paid tier.
 
-**Why is the OKLCH value slightly different from another tool?** Tools round differently. This one gives lightness with one decimal, chroma with three and hue with two, which is precise enough to convert back to the same HEX color within one step.
+### What data does it read, and does it send anything?
 
-**Does the page scan find colors in images?** No. It reads CSS colors from the page's elements. Use the EyeDropper for photos, gradients, videos and canvas content.
+It reads the color you click with the EyeDropper, and the CSS colors of the current page only when you open the Page colors tab. Your history (color, time and site name) stays in your browser profile, and the extension makes no network requests, has no analytics and loads no remote code.
 
-**Why can the extension not scan some pages?** Chrome does not let any extension run on browser pages (`chrome://`, `edge://`), the Chrome Web Store or the built-in PDF viewer. The EyeDropper still works there, from the popup.
+### How do I install it from GitHub?
 
-**Does it work in Firefox?** Not yet. Firefox does not support the EyeDropper API.
+It is not on the Chrome Web Store yet. Download or clone this repository, open `chrome://extensions`, turn on **Developer mode**, click **Load unpacked** and choose the `extension` folder. Full steps are in [Install](#install).
+
+### What are the keyboard shortcuts?
+
+`Alt+Shift+E` opens the popup with **Pick a color** focused and `Alt+Shift+G` shows a picker button on the page. The full list is in [Keyboard shortcuts](#keyboard-shortcuts).
+
+### Which browsers are supported?
+
+Chrome, Edge and Brave version 105 or newer on Windows, macOS, Linux and ChromeOS. The EyeDropper API is not available on Android or in Firefox and Safari.
+
+### Why does the shortcut not start the eyedropper straight away?
+
+Browsers only open the EyeDropper after a real click or key press in the page or popup. `Alt+Shift+E` opens the popup with the Pick button focused, so one **Enter** starts it. `Alt+Shift+G` shows a picker button on the page for the same reason.
+
+### Can I pick colors outside the browser?
+
+Yes. The EyeDropper magnifier works across the whole screen, including other apps, on Windows, macOS and Linux.
+
+### Why is the OKLCH value slightly different from another tool?
+
+Tools round differently. This one gives lightness with one decimal, chroma with three and hue with two, which is precise enough to convert back to the same HEX color within one step.
+
+### Does the page scan find colors in images?
+
+No. It reads CSS colors from the page's elements. Use the EyeDropper for photos, gradients, videos and canvas content.
+
+### Why can the extension not scan some pages?
+
+Chrome does not let any extension run on browser pages (`chrome://`, `edge://`), the Chrome Web Store or the built-in PDF viewer. The EyeDropper still works there, from the popup.
 
 ## Development
 
