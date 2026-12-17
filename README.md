@@ -2,11 +2,7 @@
 
 Pick any color on your screen with the EyeDropper, copy it as HEX, RGB, HSL or OKLCH, check WCAG contrast between two colors, pull the most used colors from any website and export your palette as CSS variables, SCSS, JSON or Tailwind. A free, open source color picker for Chrome, Edge and Brave that works offline and sends nothing anywhere.
 
-[![CI](https://github.com/asimcreative/color-picker-extension/actions/workflows/ci.yml/badge.svg)](https://github.com/asimcreative/color-picker-extension/actions/workflows/ci.yml)
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![Manifest V3](https://img.shields.io/badge/manifest-v3-00a67d.svg)](extension/manifest.json)
-[![Permissions: activeTab, scripting, storage](https://img.shields.io/badge/permissions-activeTab%20%C2%B7%20scripting%20%C2%B7%20storage-e4572e.svg)](#permissions)
-[![Live demo](https://img.shields.io/badge/demo-live-17bebb.svg)](https://asimcreative.github.io/color-picker-extension/)
+[![CI](https://github.com/asimcreative/color-picker-extension/actions/workflows/ci.yml/badge.svg)](https://github.com/asimcreative/color-picker-extension/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE) [![Manifest V3](https://img.shields.io/badge/manifest-v3-00a67d.svg)](extension/manifest.json) [![Permissions: activeTab, scripting, storage](https://img.shields.io/badge/permissions-activeTab%20%C2%B7%20scripting%20%C2%B7%20storage-e4572e.svg)](#permissions) [![Live demo](https://img.shields.io/badge/demo-live-17bebb.svg)](https://asimcreative.github.io/color-picker-extension/)
 
 **Live demo:** [asimcreative.github.io/color-picker-extension](https://asimcreative.github.io/color-picker-extension/) has a practice palette to pick from, plus a working color converter and contrast checker built on the same code as the extension.
 
@@ -202,23 +198,17 @@ Details are in [PRIVACY.md](PRIVACY.md).
 
 ## FAQ
 
-**Why does the shortcut not start the eyedropper straight away?**
-Browsers only open the EyeDropper after a real click or key press in the page or popup. `Alt+Shift+E` opens the popup with the Pick button focused, so one **Enter** starts it. `Alt+Shift+G` shows a picker button on the page for the same reason.
+**Why does the shortcut not start the eyedropper straight away?** Browsers only open the EyeDropper after a real click or key press in the page or popup. `Alt+Shift+E` opens the popup with the Pick button focused, so one **Enter** starts it. `Alt+Shift+G` shows a picker button on the page for the same reason.
 
-**Can I pick colors outside the browser?**
-Yes. The EyeDropper magnifier works across the whole screen, including other apps, on Windows, macOS and Linux.
+**Can I pick colors outside the browser?** Yes. The EyeDropper magnifier works across the whole screen, including other apps, on Windows, macOS and Linux.
 
-**Why is the OKLCH value slightly different from another tool?**
-Tools round differently. This one gives lightness with one decimal, chroma with three and hue with two, which is precise enough to convert back to the same HEX color within one step.
+**Why is the OKLCH value slightly different from another tool?** Tools round differently. This one gives lightness with one decimal, chroma with three and hue with two, which is precise enough to convert back to the same HEX color within one step.
 
-**Does the page scan find colors in images?**
-No. It reads CSS colors from the page's elements. Use the EyeDropper for photos, gradients, videos and canvas content.
+**Does the page scan find colors in images?** No. It reads CSS colors from the page's elements. Use the EyeDropper for photos, gradients, videos and canvas content.
 
-**Why can the extension not scan some pages?**
-Chrome does not let any extension run on browser pages (`chrome://`, `edge://`), the Chrome Web Store or the built-in PDF viewer. The EyeDropper still works there, from the popup.
+**Why can the extension not scan some pages?** Chrome does not let any extension run on browser pages (`chrome://`, `edge://`), the Chrome Web Store or the built-in PDF viewer. The EyeDropper still works there, from the popup.
 
-**Does it work in Firefox?**
-Not yet. Firefox does not support the EyeDropper API.
+**Does it work in Firefox?** Not yet. Firefox does not support the EyeDropper API.
 
 ## Development
 
