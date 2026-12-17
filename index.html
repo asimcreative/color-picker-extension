@@ -3,13 +3,13 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Color Picker Chrome Extension: EyeDropper, OKLCH, WCAG Contrast and Palette Export</title>
-    <meta name="description" content="Free, open source color picker extension for Chrome and Edge. Pick any color on screen with the EyeDropper, copy HEX, RGB, HSL or OKLCH, check WCAG contrast and export palettes." />
+    <title>Color Picker Chrome Extension with EyeDropper and Contrast</title>
+    <meta name="description" content="Free, open-source color picker extension for Chrome and Edge: pick any color on screen, copy HEX, RGB, HSL or OKLCH, check WCAG contrast, export palettes." />
     <link rel="canonical" href="https://asimcreative.github.io/color-picker-extension/" />
     <meta name="theme-color" content="#fbfaf7" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#121417" media="(prefers-color-scheme: dark)" />
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="Color Picker extension: EyeDropper, OKLCH, WCAG contrast, palettes" />
+    <meta property="og:title" content="Color Picker Chrome Extension with EyeDropper and Contrast" />
     <meta property="og:description" content="Pick any color on screen, copy it as HEX, RGB, HSL or OKLCH, check WCAG contrast and export palettes. Free and open source, works offline." />
     <meta property="og:url" content="https://asimcreative.github.io/color-picker-extension/" />
     <meta property="og:image" content="https://asimcreative.github.io/color-picker-extension/assets/og.png" />
@@ -17,6 +17,85 @@
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" type="image/png" href="extension/icons/icon-32.png" />
     <link rel="stylesheet" href="demo/demo.css" />
+    <script type="application/ld+json">
+    [
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Color Picker: EyeDropper, Contrast and Palette",
+        "url": "https://asimcreative.github.io/color-picker-extension/",
+        "description": "Free, open-source color picker extension for Chrome, Edge and Brave. Pick any color on screen with the EyeDropper, copy it as HEX, RGB, HSL or OKLCH, check WCAG contrast, scan page colors and export palettes.",
+        "applicationCategory": "BrowserApplication",
+        "operatingSystem": "Chrome, Microsoft Edge, Brave (Chromium 105 or newer)",
+        "browserRequirements": "Requires a Chromium browser with the EyeDropper API",
+        "isAccessibleForFree": true,
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "image": "https://asimcreative.github.io/color-picker-extension/assets/og.png",
+        "screenshot": "https://asimcreative.github.io/color-picker-extension/docs/popup-history.png",
+        "codeRepository": "https://github.com/asimcreative/color-picker-extension",
+        "license": "https://opensource.org/licenses/MIT",
+        "author": {
+          "@type": "Person",
+          "name": "Muhammad Asim Saleem",
+          "url": "https://www.asimsaleem.dev",
+          "sameAs": [
+            "https://github.com/asimcreative",
+            "https://www.linkedin.com/in/asimcreative"
+          ]
+        }
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Is the Color Picker extension free?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. It is free and open source under the MIT license, with no account, no ads and no paid tier."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What data does it read, and does it send anything?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "It reads the color you click with the EyeDropper, and the CSS colors of the current page only when you open the Page colors tab. Your history (color, time and site name) stays in your browser, and the extension makes no network requests and has no analytics."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I install it from GitHub?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "It is not on the Chrome Web Store yet. Download or clone the repository, open chrome://extensions, turn on Developer mode, click Load unpacked and choose the extension folder."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What are the keyboard shortcuts?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Alt+Shift+E opens the popup with Pick a color focused, so Enter starts picking. Alt+Shift+G shows a picker button on the page. Change them at chrome://extensions/shortcuts."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Which browsers are supported?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Chrome, Edge and Brave version 105 or newer on Windows, macOS, Linux and ChromeOS. Firefox and Safari do not support the EyeDropper API."
+            }
+          }
+        ]
+      }
+    ]
+    </script>
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
@@ -36,6 +115,7 @@
 
     <main id="main">
       <section class="hero container">
+        <div class="hero-text">
         <h1>Color picker extension for Chrome with EyeDropper, OKLCH and WCAG contrast</h1>
         <p class="lead">
           Pick any color on your screen, copy it as <strong>HEX, RGB, HSL or OKLCH</strong>, check text contrast against
@@ -46,6 +126,11 @@
           <a class="button primary" href="https://github.com/asimcreative/color-picker-extension#install">Install from GitHub</a>
           <a class="button" href="#tools">Try the converter</a>
         </p>
+        </div>
+        <figure class="hero-shot">
+          <img src="docs/popup-history.png" width="400" height="484" alt="The Color Picker extension popup with a picked color shown as HEX, RGB, HSL and OKLCH and two colors in the history" />
+          <figcaption>The extension popup after picking two colors.</figcaption>
+        </figure>
       </section>
 
       <section class="container" aria-labelledby="palette-title">
@@ -113,7 +198,8 @@
         </ul>
       </section>
 
-      <section id="install" class="container" aria-labelledby="install-title">
+      <div class="container info-row">
+      <section id="install" aria-labelledby="install-title">
         <h2 id="install-title">Install</h2>
         <ol class="steps">
           <li>Download or clone <a href="https://github.com/asimcreative/color-picker-extension">the repository</a>.</li>
@@ -122,6 +208,38 @@
           <li>Pin <strong>Color Picker</strong> from the puzzle-piece menu.</li>
         </ol>
         <p class="muted">Permissions: <code>activeTab</code>, <code>scripting</code> and <code>storage</code> only. No access to all websites, no analytics, no network requests.</p>
+      </section>
+
+      <section id="about" class="about" aria-labelledby="about-title">
+        <h2 id="about-title">About this tool</h2>
+        <p>Color Picker is a free, open-source browser extension for designers and front-end developers, built by <a href="https://www.asimsaleem.dev">Muhammad Asim Saleem</a>. It picks colors with the browser's built-in EyeDropper, converts them between HEX, RGB, HSL and OKLCH, checks WCAG 2.x contrast and exports palettes, all on your device. The converter and contrast checker on this page use the same color code as the extension.</p>
+      </section>
+      </div>
+
+      <section id="faq" class="container" aria-labelledby="faq-title">
+        <h2 id="faq-title">FAQ</h2>
+        <div class="faq">
+          <div class="card faq-item">
+            <h3>Is the Color Picker extension free?</h3>
+            <p>Yes. It is free and open source under the MIT license, with no account, no ads and no paid tier.</p>
+          </div>
+          <div class="card faq-item">
+            <h3>What data does it read, and does it send anything?</h3>
+            <p>It reads the color you click with the EyeDropper, and the CSS colors of the current page only when you open the Page colors tab. Your history (color, time and site name) stays in your browser, and the extension makes no network requests and has no analytics.</p>
+          </div>
+          <div class="card faq-item">
+            <h3>How do I install it from GitHub?</h3>
+            <p>It is not on the Chrome Web Store yet. Download or clone the repository, open chrome://extensions, turn on Developer mode, click Load unpacked and choose the extension folder.</p>
+          </div>
+          <div class="card faq-item">
+            <h3>What are the keyboard shortcuts?</h3>
+            <p>Alt+Shift+E opens the popup with Pick a color focused, so Enter starts picking. Alt+Shift+G shows a picker button on the page. Change them at chrome://extensions/shortcuts.</p>
+          </div>
+          <div class="card faq-item">
+            <h3>Which browsers are supported?</h3>
+            <p>Chrome, Edge and Brave version 105 or newer on Windows, macOS, Linux and ChromeOS. Firefox and Safari do not support the EyeDropper API.</p>
+          </div>
+        </div>
       </section>
     </main>
 
