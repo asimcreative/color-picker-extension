@@ -2,6 +2,7 @@
 
 Pick any color on your screen with the EyeDropper, copy it as HEX, RGB, HSL or OKLCH, check WCAG contrast between two colors, pull the most used colors from any website and export your palette as CSS variables, SCSS, JSON or Tailwind. A free, open source color picker for Chrome, Edge and Brave that works offline and sends nothing anywhere.
 
+[![CI](https://github.com/asimcreative/color-picker-extension/actions/workflows/ci.yml/badge.svg)](https://github.com/asimcreative/color-picker-extension/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Manifest V3](https://img.shields.io/badge/manifest-v3-00a67d.svg)](extension/manifest.json)
 [![Permissions: activeTab, scripting, storage](https://img.shields.io/badge/permissions-activeTab%20%C2%B7%20scripting%20%C2%B7%20storage-e4572e.svg)](#permissions)
