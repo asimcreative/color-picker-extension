@@ -99,7 +99,7 @@ Change them at `chrome://extensions/shortcuts` (the options page has a button fo
 | HSL | `hsl(13.5, 77.1%, 53.7%)` | One decimal, so values convert back to the same color. |
 | OKLCH | `oklch(63.7% 0.184 36.48)` | CSS Color 4 math (sRGB to linear sRGB to OKLab to OKLCH). Greys show hue `0`. |
 
-The converter on the [demo page](https://asimcreative.github.io/color-picker-extension/) reads any of these, plus `oklab()` and a few color names, and shows all four.
+The converter on the [demo page](https://asimcreative.github.io/color-picker-extension/) reads any of these, plus `oklab()` and all 148 CSS color names (`navy`, `teal`, `crimson`...), and shows all four.
 
 ## Contrast checker
 

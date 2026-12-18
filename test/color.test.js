@@ -44,6 +44,17 @@ test('parses oklch(), oklab() and a few names', () => {
   assert.equal(C.parse('notacolor'), null);
 });
 
+test('parses all 148 CSS named colors', () => {
+  assert.equal(C.toHex('navy'), '#000080');
+  assert.equal(C.toHex('Crimson'), '#dc143c');
+  assert.equal(C.toHex(' teal '), '#008080');
+  assert.equal(C.toHex('lightgoldenrodyellow'), '#fafad2');
+  assert.equal(C.toHex('darkslategrey'), C.toHex('darkslategray'));
+  assert.equal(C.toHex('yellowgreen'), '#9acd32');
+  // Object prototype keys are not colors.
+  for (const bad of ['constructor', '__proto__', 'toString', 'hasOwnProperty']) assert.equal(C.parse(bad), null, bad);
+});
+
 test('formats HEX, RGB and HSL', () => {
   assert.equal(C.toHex('rgb(228, 87, 46)'), '#e4572e');
   assert.equal(C.toHex('#e4572e', { uppercase: true }), '#E4572E');
