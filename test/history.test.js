@@ -65,6 +65,47 @@ test('sanitize repairs whatever is in storage', () => {
   assert.deepEqual(H.add([], 'not a color'), []);
 });
 
+/** chrome.storage.local stand-in that answers asynchronously, like the real one. */
+function fakeStorage(t, initial) {
+  const tick = () => new Promise((resolve) => setImmediate(resolve));
+  let data = structuredClone(initial);
+  globalThis.chrome = {
+    storage: {
+      local: {
+        async get(key) {
+          await tick();
+          return structuredClone({ [key]: data[key] });
+        },
+        async set(patch) {
+          await tick();
+          data = { ...data, ...structuredClone(patch) };
+        }
+      }
+    }
+  };
+  t.after(() => delete globalThis.chrome);
+}
+
+test('updates started at the same time are all saved', async (t) => {
+  fakeStorage(t, { history: H.addMany([], ['#aa0000', '#00aa00', '#0000aa'], { at: 1 }) });
+  await Promise.all([
+    H.update((l) => H.remove(l, '#aa0000')),
+    H.update((l) => H.remove(l, '#00aa00')),
+    H.update((l) => H.togglePin(l, '#0000aa'))
+  ]);
+  assert.deepEqual(await H.load(), [{ hex: '#0000aa', at: 1, source: '', pinned: true }]);
+});
+
+test('a failed update rejects without blocking the next one', async (t) => {
+  fakeStorage(t, { history: [] });
+  const failed = H.update(() => {
+    throw new Error('boom');
+  });
+  const next = H.update((l) => H.add(l, '#123456', { at: 1 }));
+  await assert.rejects(failed, /boom/);
+  assert.deepEqual(hexes(await next), ['#123456']);
+});
+
 test('settings normalise to safe values', () => {
   assert.deepEqual(S.normalize(undefined), { ...S.DEFAULTS });
   const s = S.normalize({
