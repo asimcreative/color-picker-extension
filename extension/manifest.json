@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "Color Picker: EyeDropper, Contrast and Palette",
   "short_name": "Color Picker",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Pick any color on screen, copy it as HEX, RGB, HSL or OKLCH, check WCAG contrast and export palettes. Works offline.",
   "author": "Muhammad Asim Saleem",
   "homepage_url": "https://github.com/asimcreative/color-picker-extension",
