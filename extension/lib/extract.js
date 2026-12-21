@@ -128,6 +128,9 @@
     let scanned = 0;
     let truncated = false;
     let rootPaintsCanvas = false;
+    // opacity is not inherited in computed styles, but opacity: 0 hides the
+    // whole subtree. Parents come before their children in document order.
+    const invisible = new Set();
 
     for (const el of elements) {
       if (scanned >= maxElements) {
@@ -137,9 +140,16 @@
       if (el.id === ignoreId || (el.closest && el.closest('#' + ignoreId))) continue;
       const tag = el.tagName;
       if (tag === 'SCRIPT' || tag === 'STYLE' || tag === 'NOSCRIPT' || tag === 'TEMPLATE') continue;
+      if (invisible.has(el.parentElement)) {
+        invisible.add(el);
+        continue;
+      }
       const style = win.getComputedStyle(el);
       if (!style || style.display === 'none' || style.visibility === 'hidden' || style.visibility === 'collapse') continue;
-      if (parseFloat(style.opacity) === 0) continue;
+      if (parseFloat(style.opacity) === 0) {
+        invisible.add(el);
+        continue;
+      }
 
       let area;
       if (el === rootEl) {

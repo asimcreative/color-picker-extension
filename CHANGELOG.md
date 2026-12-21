@@ -11,6 +11,7 @@ All notable changes to this project are documented in this file. The format foll
 ### Fixed
 
 - Quick changes to the history, such as removing two colors one right after the other, could undo each other because both started from the same saved list. Updates now run one after another.
+- Page colors counted the contents of elements hidden with `opacity: 0`, such as closed menus and dialogs. Only the hidden element itself was skipped; now everything inside it is skipped too.
 
 ## 1.0.0 - 2026-12-16
 

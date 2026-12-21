@@ -101,6 +101,18 @@ test('skips transparent, hidden and zero-size elements', () => {
   assert.deepEqual(hexes, ['#ffffff', '#663399'], 'only the root and the small visible box');
 });
 
+test('skips everything inside an element with opacity: 0', () => {
+  const dom = makeDom(
+    '<div data-w="400" data-h="400" style="opacity:0">' +
+      '<div data-w="400" data-h="200" style="background-color:#e4572e"><p data-w="300" data-h="40" style="color:#3d2c8d">Closed menu</p></div>' +
+      '</div>' +
+      '<div data-w="100" data-h="100" style="background-color:#17bebb"></div>',
+    { rootBg: '#ffffff' }
+  );
+  const result = extract(dom);
+  assert.deepEqual(result.colors.map((c) => c.hex), ['#ffffff', '#17bebb']);
+});
+
 test('merges near-identical colors into the heaviest one', () => {
   const dom = makeDom(
     '<div data-w="400" data-h="100" style="background-color:#e4572e"></div>' +
