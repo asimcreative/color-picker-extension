@@ -78,10 +78,21 @@
     return sanitize(history);
   }
 
-  async function update(fn) {
-    const next = sanitize(fn(await load()));
-    await chrome.storage.local.set({ history: next });
-    return next;
+  let lastUpdate = Promise.resolve();
+
+  /**
+   * Loads the list, changes it with `fn` and saves it. Updates run one after
+   * another: two quick clicks would otherwise both start from the same stored
+   * list, and the second save would undo the first.
+   */
+  function update(fn) {
+    const run = lastUpdate.then(async () => {
+      const next = sanitize(fn(await load()));
+      await chrome.storage.local.set({ history: next });
+      return next;
+    });
+    lastUpdate = run.catch(() => {});
+    return run;
   }
 
   return { normalizeHex, sanitize, trim, add, addMany, remove, togglePin, clearUnpinned, load, update };

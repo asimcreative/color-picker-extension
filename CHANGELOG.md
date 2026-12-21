@@ -8,6 +8,10 @@ All notable changes to this project are documented in this file. The format foll
 
 - The color parser (contrast checker inputs and the demo converter) now reads all 148 CSS named colors, such as `navy`, `teal` and `crimson`, instead of 13. Names that are Object prototype keys (`constructor`, `__proto__`) are no longer looked up on the prototype.
 
+### Fixed
+
+- Quick changes to the history, such as removing two colors one right after the other, could undo each other because both started from the same saved list. Updates now run one after another.
+
 ## 1.0.0 - 2026-12-16
 
 First public release.
