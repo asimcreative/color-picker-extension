@@ -47,6 +47,8 @@
     const [main, alpha, extra] = trimmed.split('/');
     if (extra !== undefined) return null;
     const parts = main.trim().split(/\s+/).filter(Boolean);
+    // Space syntax takes exactly three components; alpha only after a slash.
+    if (parts.length !== 3) return null;
     if (alpha !== undefined) {
       if (!alpha.trim()) return null;
       parts.push(alpha.trim());
