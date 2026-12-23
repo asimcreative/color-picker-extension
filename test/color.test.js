@@ -24,6 +24,9 @@ test('parses rgb() and rgba() in comma and space syntax', () => {
   assert.equal(C.parse('rgb(1, 2)'), null);
   assert.equal(C.parse('rgb(1, 2, 3 / 0.5)'), null, 'mixed syntax is invalid');
   assert.equal(C.parse('rgb(a, b, c)'), null);
+  assert.equal(C.parse('rgb(255 0 0 0.5)'), null, 'space syntax needs a slash before alpha');
+  assert.equal(C.parse('hsl(120 100% 50% 0.5)'), null);
+  assert.equal(C.parse('rgb(255 0)'), null);
 });
 
 test('parses hsl() with every hue unit', () => {
